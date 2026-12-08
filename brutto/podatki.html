@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+
+<h2>Kalkulator kwoty</h2>
+
+Kwota brutto:
+<input type="number" id="kwota">
+
+<br><br>
+
+<input type="checkbox" id="vat"> VAT 23%<br>
+<input type="checkbox" id="dochodowy"> Podatek dochodowy 12%<br>
+<input type="checkbox" id="zdrowotne"> Zdrowotne 9%<br><br>
+
+<button onclick="oblicz()">Oblicz</button>
+
+<div id="wyniki"></div>
+
+<script>
+function oblicz() {
+
+    let a = parseFloat(document.getElementById("kwota").value);
+    let b = a;
+
+    if (document.getElementById("vat").checked) {
+        b = b / 1.23;
+    }
+
+    if (document.getElementById("dochodowy").checked) {
+        b = b - b * 0.12;
+    }
+
+    if (document.getElementById("zdrowotne").checked) {
+        b = b - b * 0.09;
+    }
+
+    document.getElementById("wyniki").innerHTML =
+    "Kwota netto: " + b.toFixed(2) + " zł";
+}
+</script>
+
+</body>
+</html>
